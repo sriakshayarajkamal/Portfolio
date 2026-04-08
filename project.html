@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Akshaya | Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="profile">
+                <img src="img1.jpeg" alt="Sri Akshaya" class="profile-img">
+            </div>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#awards">Awards</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Projects Content -->
+    <div class="main-content">
+        <section class="section experience-section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div class="projects-list">
+
+                    <!-- Project 1: Tourist / Trip Planner App -->
+                    <div class="project-row">
+                        <div class="project-row-image">
+                            <img src="project1.png" alt="Trip Planner App">
+                        </div>
+                        <div class="project-row-content">
+                            <h3>Tourist Trip Planner App</h3>
+                            <p>Designed a mobile app that helps users plan and organize their travel itineraries with ease. Built using Figma with a clean, intuitive UI focused on seamless travel experiences.</p>
+                            <button class="project-link" onclick="openDemo('Tourist Trip Planner App', 'figma', 'https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/Z1hDEa832YlhByYXnZBE9Y/Trip-planner-App?node-id=0-1%26t=AtA2Kj0X85grOBJY-1')">
+                                <i class="fa-solid fa-eye"></i> Look at Demo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Deaf and Mute Sign Language -->
+                    <div class="project-row">
+                        <div class="project-row-image">
+                            <img src="project2.png" alt="Sign Language Recognition">
+                        </div>
+                        <div class="project-row-content">
+                            <h3>Deafna & Mure — Sign Language Recognition</h3>
+                            <p>Developed a system that recognizes sign language gestures from deaf and mute individuals and converts them into text and voice output, enabling better communication and accessibility.</p>
+                            <button class="project-link" onclick="openDemo('Deafna &amp; Mure — Sign Language Recognition', 'video', 'https://res.cloudinary.com/dyxr1k4co/video/upload/v1775670040/prototype_mbm908.mp4')">
+                                <i class="fa-solid fa-eye"></i> Look at Demo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Ornithopter -->
+                    <div class="project-row">
+                        <div class="project-row-image">
+                            <img src="project.png" alt="Ornithopter Project">
+                        </div>
+                        <div class="project-row-content">
+                            <h3>Ornithopter</h3>
+                            <p>Designed and built a mechanical ornithopter — a device that mimics the flapping-wing flight of birds. The project involved aerodynamic analysis, mechanical design, and prototype testing.</p>
+                            <button class="project-link" onclick="openDemo('Ornithopter', 'video', 'https://res.cloudinary.com/dyxr1k4co/video/upload/v1775670285/Ornithopter_flying_eoc9lb.mov')">
+                                <i class="fa-solid fa-eye"></i> Look at Demo
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2023 Sri Akshaya. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">About</a>
+                    <a href="index.html#skills">Skills</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Demo Modal -->
+    <div id="demoModal" class="demo-modal" onclick="closeOnBackdrop(event)">
+        <div class="demo-modal-box">
+            <div class="demo-modal-header">
+                <h3 id="demoTitle"></h3>
+                <button class="demo-close" onclick="closeDemo()" aria-label="Close">&times;</button>
+            </div>
+            <div class="demo-modal-body" id="demoBody"></div>
+        </div>
+    </div>
+
+    <script>
+        function openDemo(title, type, url) {
+            document.getElementById('demoTitle').textContent = title;
+            const body = document.getElementById('demoBody');
+            if (type === 'figma') {
+                body.innerHTML = `<iframe src="${url}" allowfullscreen></iframe>`;
+            } else {
+                body.innerHTML = `<video controls autoplay><source src="${url}"><p>Your browser doesn't support this video. <a href="${url}" target="_blank">Open directly</a>.</p></video>`;
+            }
+            document.getElementById('demoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDemo() {
+            document.getElementById('demoModal').classList.remove('active');
+            document.getElementById('demoBody').innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        function closeOnBackdrop(e) {
+            if (e.target === document.getElementById('demoModal')) closeDemo();
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+    </script>
+</body>
+</html>
